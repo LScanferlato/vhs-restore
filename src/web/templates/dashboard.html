@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Dashboard</h2>
+        <p>Pipeline overview and system status</p>
+    </div>
+    <div style="display: flex; gap: 8px;">
+        <button class="btn btn-primary btn-lg" id="btn-start" onclick="startPipeline()">
+            ▶ Start Pipeline
+        </button>
+        <button class="btn btn-danger btn-lg" id="btn-stop" onclick="stopPipeline()" disabled>
+            ⏹ Stop
+        </button>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">🖼️</div>
+        <div class="stat-info">
+            <h4 id="stat-images">0</h4>
+            <p>Images detected</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">🎬</div>
+        <div class="stat-info">
+            <h4 id="stat-videos">0</h4>
+            <p>Videos detected</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple">✅</div>
+        <div class="stat-info">
+            <h4 id="stat-processed">0</h4>
+            <p>Files processed</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">🔵</div>
+        <div class="stat-info">
+            <h4 id="stat-status"><span class="status-dot idle"></span>Idle</h4>
+            <p>Pipeline status</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Pipeline Progress</h3>
+        <span class="subtitle" id="progress-stage">Waiting to start</span>
+    </div>
+    <div class="progress-container">
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text">
+            <span id="progress-text">0%</span>
+        </div>
+    </div>
+</div>
+
+<div class="config-grid">
+    <div class="card">
+        <div class="card-header"><h3>📁 Input Media</h3></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+                <h4 style="font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">Images</h4>
+                <div id="image-files-mini">
+                    <div style="font-size: 13px; color: var(--text-muted);">Loading...</div>
+                </div>
+            </div>
+            <div>
+                <h4 style="font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">Videos</h4>
+                <div id="video-files-mini">
+                    <div style="font-size: 13px; color: var(--text-muted);">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h3>⚙️ Active Models</h3></div>
+        <div id="active-models">
+            <div style="font-size: 13px; color: var(--text-muted);">Loading...</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+// Override renderFileList for mini dashboard view
+const _origRender = renderFileList;
+renderFileList = function(containerId, files, icon) {
+    const container = document.getElementById(containerId);
+    if (!container) return _origRender(containerId, files, icon);
+    if (!files || files.length === 0) {
+        container.innerHTML = '<div style="font-size: 13px; color: var(--text-muted);">No files</div>';
+        return;
+    }
+    container.innerHTML = files.slice(0, 5).map(f =>
+        `<div style="font-size: 13px; padding: 2px 0;">${icon} ${f.name}</div>`
+    ).join('');
+    if (files.length > 5) {
+        container.innerHTML += `<div style="font-size: 12px; color: var(--text-muted);">+${files.length - 5} more</div>`;
+    }
+};
+
+async function loadActiveModels() {
+    try {
+        const cfg = await api('GET', '/api/config');
+        const container = document.getElementById('active-models');
+        const active = [
+            { key: 'do_face_enhance', label: 'Face Enhancement (GFPGAN)' },
+            { key: 'do_super_resolution', label: 'Super-Resolution (Real-ESRGAN)' },
+            { key: 'do_colorization', label: 'Colorization (DeOldify)' },
+            { key: 'do_denoise', label: 'Denoising (SWINIR)' },
+            { key: 'do_contrast_enhance', label: 'Contrast (CLAHE)' },
+        ];
+        container.innerHTML = active.map(m =>
+            `<div class="toggle-group">
+                <label>${m.label}</label>
+                <label class="toggle">
+                    <input type="checkbox" disabled ${cfg[m.key] ? 'checked' : ''}>
+                    <span class="slider"></span>
+                </label>
+            </div>`
+        ).join('');
+        document.getElementById('cfg-chunk_minutes') && (
+            document.getElementById('mini-chunk').textContent = `${cfg.video_chunk_minutes} min`
+        );
+    } catch(e) {}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadActiveModels();
+    document.getElementById('image-files-mini') && loadFiles();
+});
+</script>
+{% endblock %}

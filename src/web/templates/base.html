@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VHS-Restore &mdash; AI Restoration Pipeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎞️</text></svg>">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">🎞️</div>
+            <div>
+                <h1>VHS-Restore</h1>
+                <span>AI Restoration Pipeline</span>
+            </div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="/" class="{{ 'active' if active_page == 'dashboard' else '' }}"><span class="icon">📊</span> Dashboard</a></li>
+            <li><a href="/files" class="{{ 'active' if active_page == 'files' else '' }}"><span class="icon">📁</span> Media Browser</a></li>
+            <li><a href="/config" class="{{ 'active' if active_page == 'config' else '' }}"><span class="icon">⚙️</span> Configuration</a></li>
+            <li><a href="/results" class="{{ 'active' if active_page == 'results' else '' }}"><span class="icon">🎯</span> Results</a></li>
+            <li><a href="/logs" class="{{ 'active' if active_page == 'logs' else '' }}"><span class="icon">📋</span> Logs</a></li>
+        </ul>
+        <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid var(--border);">
+            <div id="mini-status" style="font-size: 12px; color: var(--text-muted); padding: 0 8px;">
+                <span class="status-dot idle"></span>System idle
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

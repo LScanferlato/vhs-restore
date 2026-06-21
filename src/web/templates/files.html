@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Media Browser</h2>
+        <p>Files detected in the input directory</p>
+    </div>
+    <button class="btn btn-secondary" onclick="loadFiles()">🔄 Refresh</button>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>🖼️ Images</h3>
+        <span class="subtitle" id="image-count">0 files</span>
+    </div>
+    <div class="file-list" id="image-files">
+        <div class="empty-state"><div class="empty-icon">🖼️</div><h3>Loading...</h3></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>🎬 Videos</h3>
+        <span class="subtitle" id="video-count">0 files</span>
+    </div>
+    <div class="file-list" id="video-files">
+        <div class="empty-state"><div class="empty-icon">🎬</div><h3>Loading...</h3></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', loadFiles);
+</script>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Configuration</h2>
+        <p>Pipeline parameters and model selection</p>
+    </div>
+    <button class="btn btn-primary" id="btn-save-config">💾 Save Configuration</button>
+</div>
+
+<form id="config-form">
+<div class="config-grid">
+    <div class="config-card">
+        <h3>🧠 AI Models</h3>
+        <div class="toggle-group">
+            <label for="cfg-do_face_enhance">Face Enhancement (GFPGAN)</label>
+            <label class="toggle">
+                <input type="checkbox" id="cfg-do_face_enhance" name="cfg-do_face_enhance">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="toggle-group">
+            <label for="cfg-do_super_resolution">Super-Resolution (Real-ESRGAN)</label>
+            <label class="toggle">
+                <input type="checkbox" id="cfg-do_super_resolution" name="cfg-do_super_resolution">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="toggle-group">
+            <label for="cfg-do_colorization">Colorization (DeOldify)</label>
+            <label class="toggle">
+                <input type="checkbox" id="cfg-do_colorization" name="cfg-do_colorization">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="toggle-group">
+            <label for="cfg-do_denoise">Denoising (SWINIR)</label>
+            <label class="toggle">
+                <input type="checkbox" id="cfg-do_denoise" name="cfg-do_denoise">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="toggle-group">
+            <label for="cfg-do_contrast_enhance">Contrast Enhancement (CLAHE)</label>
+            <label class="toggle">
+                <input type="checkbox" id="cfg-do_contrast_enhance" name="cfg-do_contrast_enhance">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="config-card">
+        <h3>🎬 Video Settings</h3>
+        <div class="form-group">
+            <label for="cfg-chunk_minutes">Chunk Duration (minutes)</label>
+            <input type="number" id="cfg-chunk_minutes" name="cfg-chunk_minutes" min="1" max="30" step="1">
+            <div class="hint">Video is split into chunks of this duration to prevent disk overflow</div>
+        </div>
+        <div class="form-group">
+            <label for="cfg-video_output_crf">CRF (quality, lower = better)</label>
+            <input type="number" id="cfg-video_output_crf" name="cfg-video_output_crf" min="0" max="51" step="1">
+            <div class="hint">H.264 CRF scale: 0=lossless, 18=visually lossless, 23=default, 51=worst</div>
+        </div>
+        <div class="form-group">
+            <label for="cfg-batch_size">Batch Size</label>
+            <input type="number" id="cfg-batch_size" name="cfg-batch_size" min="1" max="32" step="1">
+            <div class="hint">Number of frames processed in parallel (higher = more VRAM)</div>
+        </div>
+    </div>
+
+    <div class="config-card">
+        <h3>🔬 Advanced Models</h3>
+        <div class="form-group">
+            <label for="cfg-face_enhancer_model">Face Enhancement Model</label>
+            <input type="text" id="cfg-face_enhancer_model" name="cfg-face_enhancer_model">
+        </div>
+        <div class="form-group">
+            <label for="cfg-super_resolution_model">Super-Resolution Model</label>
+            <input type="text" id="cfg-super_resolution_model" name="cfg-super_resolution_model">
+        </div>
+        <div class="form-group">
+            <label for="cfg-colorization_model">Colorization Model</label>
+            <input type="text" id="cfg-colorization_model" name="cfg-colorization_model">
+        </div>
+        <div class="form-group">
+            <label for="cfg-denoise_model">Denoising Model</label>
+            <input type="text" id="cfg-denoise_model" name="cfg-denoise_model">
+        </div>
+    </div>
+
+    <div class="config-card">
+        <h3>📂 Paths</h3>
+        <div class="form-group">
+            <label for="cfg-input_dir">Input Directory</label>
+            <input type="text" id="cfg-input_dir" name="cfg-input_dir">
+        </div>
+        <div class="form-group">
+            <label for="cfg-output_dir">Output Directory</label>
+            <input type="text" id="cfg-output_dir" name="cfg-output_dir">
+        </div>
+        <div class="form-group">
+            <label for="cfg-temp_dir">Temp Directory (chunks)</label>
+            <input type="text" id="cfg-temp_dir" name="cfg-temp_dir">
+        </div>
+    </div>
+</div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', loadConfig);
+</script>
+{% endblock %}

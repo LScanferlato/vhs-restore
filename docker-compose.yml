@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  vhs-restore:
+    build: .
+    container_name: vhs-restore
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ./input:/app/input
+      - ./output:/app/output
+      - ./temp:/app/temp
+      # Modelli inclusi nell'immagine Docker (offline).
+      # Monta ./models se vuoi aggiornare i modelli senza rebuild:
+      # - ./models:/root/.cache/huggingface
+    environment:
+      - PYTHONUNBUFFERED=1
+      - HF_HOME=/root/.cache/huggingface
+      - TORCH_HOME=/root/.cache/torch
+    ports:
+      - "8080:8080"
+    stdin_open: true
+    tty: true

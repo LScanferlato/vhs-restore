@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>System Logs</h2>
+        <p>Real-time pipeline execution logs</p>
+    </div>
+    <button class="btn btn-secondary" onclick="loadLogs()">🔄 Refresh</button>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>📋 Execution Log</h3>
+        <span class="subtitle" id="log-count">0 entries</span>
+    </div>
+    <div class="log-viewer" id="log-container">
+        <div class="log-entry">
+            <span class="timestamp">--:--:--</span>
+            <span class="level-info">[INFO]</span> Log system initialized
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    loadLogs();
+    setInterval(loadLogs, 3000);
+});
+</script>
+{% endblock %}

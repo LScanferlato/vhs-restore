@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Results Gallery</h2>
+        <p>Before/after comparison of restored media</p>
+    </div>
+    <button class="btn btn-secondary" onclick="loadResults()">🔄 Refresh</button>
+</div>
+
+<div class="gallery" id="results-gallery">
+    <div class="empty-state">
+        <div class="empty-icon">🎯</div>
+        <h3>Loading...</h3>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', loadResults);
+</script>
+{% endblock %}
